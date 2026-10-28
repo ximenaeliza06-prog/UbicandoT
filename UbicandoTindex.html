@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UbicandoT | Test vocacional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{
+  --bg:#2a0d17; --wine:#6f1f30; --wine2:#7a2128; --pink:#ddb1b8; --pink2:#ecd0cd;
+  --sand:#ead8bd; --cream:#f7ebd9; --ink:#3a0f1b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;min-height:100vh;padding:28px 16px}
+h1,h2,h3,.display{font-family:'Bricolage Grotesque',sans-serif}
+.wrap{max-width:940px;margin:0 auto}
+.hidden{display:none!important}
+button{font-family:inherit;cursor:pointer;border:none}
+
+/* ---------- INICIO ---------- */
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.card{border-radius:28px;padding:44px 48px}
+.hero{background:var(--wine)}
+.hero h1{font-size:clamp(48px,9vw,84px);line-height:1;color:var(--cream);letter-spacing:-3px}
+.hero .sub{color:var(--pink);font-size:19px;margin:18px 0 22px}
+.hero p.lead{color:var(--sand);line-height:1.6;max-width:480px;margin-bottom:28px}
+.btn-main{background:var(--cream);color:var(--wine);font-weight:700;font-size:16px;padding:18px 28px;border-radius:999px;width:100%;max-width:514px;text-align:left;display:flex;align-items:center;gap:10px;transition:transform .15s}
+.btn-main:hover{transform:translateY(-2px)}
+.logo-card{background:var(--pink);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px}
+.logo-ut{font-family:'Bricolage Grotesque';font-weight:800;font-size:92px;font-style:italic;line-height:.9;color:var(--wine);letter-spacing:-6px}
+.logo-ut span{color:var(--cream)}
+.logo-name{font-family:'Bricolage Grotesque';font-weight:800;font-size:30px;color:var(--wine);letter-spacing:-1px}
+.logo-tag{background:var(--cream);color:var(--wine);font-size:10px;letter-spacing:3px;padding:3px 14px;border-radius:99px;margin-top:6px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.mini{border-radius:28px;padding:28px 28px 32px}
+.mini .ico{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:20px;margin-bottom:20px}
+.mini h3{font-size:20px}
+.mini p{font-size:14px;margin-top:8px;line-height:1.5;opacity:.85}
+.m1{background:var(--wine2)} .m1 .ico{background:var(--pink);color:var(--wine)}
+.m2{background:var(--pink2);color:var(--ink)} .m2 .ico{background:var(--wine);color:var(--cream)}
+.m3{background:var(--sand);color:var(--ink)} .m3 .ico{background:var(--wine);color:var(--cream)}
+.panel{background:#3b1220;border-radius:24px;padding:28px 36px;margin-top:16px}
+.panel h2{font-size:22px;margin-bottom:12px;color:var(--cream)}
+.panel ol{margin-left:20px;line-height:1.8;color:var(--sand)}
+.panel p{color:var(--sand);line-height:1.7}
+details{background:#3b1220;border-radius:24px;padding:22px 36px;margin-top:16px}
+summary{cursor:pointer;font-family:'Bricolage Grotesque';font-weight:700;font-size:19px;color:var(--cream);list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;color:var(--pink)}
+details[open] summary::after{content:"–"}
+details p{margin-top:14px;color:var(--sand);line-height:1.7}
+
+/* ---------- TEST ---------- */
+.test-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.counter{background:var(--wine);color:var(--cream);padding:10px 20px;border-radius:99px;font-weight:700;font-size:15px}
+.bar{height:8px;background:#4a1a29;border-radius:99px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;width:0;background:var(--pink);transition:width .3s}
+.qcard{background:var(--wine);border-radius:28px;padding:48px}
+.qtype{display:inline-block;background:var(--pink);color:var(--wine);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 14px;border-radius:99px;margin-bottom:22px}
+.qtext{font-family:'Bricolage Grotesque';font-weight:700;font-size:clamp(22px,3.4vw,32px);line-height:1.25;margin-bottom:30px}
+.opts{display:grid;gap:10px}
+.opt{background:#82303f;color:var(--cream);padding:16px 20px;border-radius:16px;text-align:left;font-size:16px;display:flex;align-items:center;gap:14px;transition:.15s;border:2px solid transparent}
+.opt:hover{background:#923a4a}
+.opt.sel{background:var(--cream);color:var(--wine);font-weight:700;border-color:var(--pink)}
+.opt b{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center;font-size:14px;flex:none}
+.opt.sel b{background:var(--wine);color:var(--cream)}
+.nav{display:flex;justify-content:space-between;margin-top:30px;gap:12px}
+.btn{padding:15px 30px;border-radius:99px;font-weight:700;font-size:15px}
+.btn-next{background:var(--cream);color:var(--wine)}
+.btn-next:disabled{opacity:.35;cursor:not-allowed}
+.btn-back{background:transparent;color:var(--pink);border:2px solid var(--pink)}
+.btn-back:disabled{opacity:.3;cursor:not-allowed}
+
+/* ---------- RESULTADOS ---------- */
+.res-head{background:var(--wine);border-radius:28px;padding:40px 44px;margin-bottom:16px}
+.res-head h2{font-size:clamp(30px,5vw,46px);letter-spacing:-1px}
+.res-head p{color:var(--sand);margin-top:10px;line-height:1.6}
+.res-actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.res{border-radius:24px;padding:28px 34px;margin-bottom:14px;background:var(--pink2);color:var(--ink)}
+.res.top{background:var(--cream);border:3px solid var(--pink)}
+.res-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.res-row h3{font-size:22px}
+.pos{background:var(--wine);color:var(--cream);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;flex:none}
+.pct{font-family:'Bricolage Grotesque';font-weight:800;font-size:28px;color:var(--wine)}
+.pbar{height:10px;background:rgba(111,31,48,.15);border-radius:99px;overflow:hidden;margin:14px 0}
+.pbar i{display:block;height:100%;background:var(--wine);border-radius:99px}
+.res p{line-height:1.6;font-size:15px;margin-top:6px}
+.res p b{color:var(--wine)}
+
+@media(max-width:760px){
+  .grid,.trio{grid-template-columns:1fr}
+  .card,.qcard{padding:30px 24px}
+  .logo-card{min-height:240px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!--  INICIO  -->
+  <section id="home">
+    <div class="grid">
+      <div class="card hero">
+        <h1>UbicandoT</h1>
+        <div class="sub">Test vocacional</div>
+        <p class="lead">...</p>
+        <button class="btn-main" onclick="startTest()">Empezar test <span>→</span></button>
+      </div>
+      <div class="card logo-card">
+        <div class="logo-ut">U<span>T</span></div>
+        <div class="logo-name">UbicandoT</div>
+        <div class="logo-tag">TEST VOCACIONAL</div>
+      </div>
+    </div>
+
+    <div class="trio">
+      <div class="mini m1"><div class="ico">✳</div><h3>...</h3><p>...</p></div>
+      <div class="mini m2"><div class="ico">▦</div><h3>...</h3><p>...</p></div>
+      <div class="mini m3"><div class="ico">✎</div><h3>...</h3><p>...</p></div>
+    </div>
+
+    <div class="panel">
+      <h2>Indicaciones</h2>
+      <ol>
+        <li>... <b id="totalQ"></b> ...</li>
+        <li>...</li>
+        <li>...</li>
+        <li>...</li>
+        <li>...</li>
+      </ol>
+    </div>
+
+    <div class="panel">
+      <h2>Objetivo del test</h2>
+      <p>...</p>
+    </div>
+
+  </section>
+
+  <!-- ============ TEST ============ -->
+
+  <!--Colocar el logo de la universidad como un return -->
+  <section id="test" class="hidden">
+    <div class="test-top">
+      <div class="counter" id="counter">Respondidas: 0 / 90</div>
+    </div>
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="qcard">
+      <span class="qtype" id="qtype"></span>
+      <div class="qtext" id="qtext"></div>
+      <div class="opts" id="opts"></div>
+      <div class="nav">
+        <button class="btn btn-back" id="btnBack" onclick="prevQ()">← Anterior</button>
+        <button class="btn btn-next" id="btnNext" onclick="nextQ()" disabled>Siguiente →</button>
+      </div>
+    </div>
+  </section>
+
+  <!--  RESULTADOS -->
+  <section id="results" class="hidden">
+    <div class="res-head">
+      <h2>Tus resultados</h2>
+      <p>Estas son las carreras TSU de la UT Matamoros ordenadas de mayor a menor afinidad según tus respuestas.</p>
+      <div class="res-actions">
+        <button class="btn btn-next" onclick="downloadPDF()">⬇ Descargar PDF</button>
+        <button class="btn btn-back" onclick="restart()">Repetir test</button>
+      </div>
+    </div>
+    <div id="resList"></div>
+  </section>
+
+</div>
+
+<script>
+/* =====================================================================
+   DATOS: CARRERAS Y PREGUNTAS
+   ---------------------------------------------------------------------
+   Cada carrera tiene:
+     - conocimientos: 5 preguntas de conocimientos básicos de la carrera
+     - blandas:       5 preguntas de habilidades blandas del perfil
+   Reemplaza los textos "[...]" con tus preguntas reales y ajusta el
+   nombre/descripción de cada carrera (ahora son ejemplos).
+   Si tienes más o menos de 9 carreras, solo agrega o quita objetos.
+   ===================================================================== */
+const ph = (n, tipo) => Array.from({length:5}, (_,i)=>`[Pregunta ${i+1} de ${tipo} – ${n}]`);
+
+const CARRERAS = [
+  { nombre:"TSU en Mantenimiento Industrial",
+    descripcion:"Carrera enfocada en conservar y optimizar el funcionamiento de maquinaria y equipos de producción.",
+    desarrollo:"Te desarrollarás en plantas manufactureras, planeando y ejecutando mantenimiento preventivo y correctivo, y supervisando equipos industriales.",
+    conocimientos: ph("Mantenimiento Industrial","conocimientos"), blandas: ph("Mantenimiento Industrial","habilidades blandas") },
+  { nombre:"TSU en Mecatrónica",
+    descripcion:"Integra mecánica, electrónica y control para diseñar, instalar y mantener sistemas automatizados.",
+    desarrollo:"Podrás trabajar en automatización de procesos, robótica y líneas de producción de la industria maquiladora.",
+    conocimientos: ph("Mecatrónica","conocimientos"), blandas: ph("Mecatrónica","habilidades blandas") },
+  { nombre:"TSU en Procesos Industriales",
+    descripcion:"Forma profesionales que mejoran y controlan los procesos de manufactura para elevar calidad y productividad.",
+    desarrollo:"Te desarrollarás en áreas de producción, calidad y mejora continua dentro de empresas manufactureras.",
+    conocimientos: ph("Procesos Industriales","conocimientos"), blandas: ph("Procesos Industriales","habilidades blandas") },
+  { nombre:"TSU en Tecnologías de la Información",
+    descripcion:"Prepara en desarrollo de software, redes, bases de datos y soluciones tecnológicas.",
+    desarrollo:"Podrás trabajar como desarrollador, soporte técnico, administrador de redes o analista de sistemas.",
+    conocimientos: ph("Tecnologías de la Información","conocimientos"), blandas: ph("Tecnologías de la Información","habilidades blandas") },
+  { nombre:"TSU en Administración",
+    descripcion:"Desarrolla habilidades para planear, organizar y dirigir los recursos de una organización.",
+    desarrollo:"Te desempeñarás en áreas administrativas, recursos humanos, finanzas y gestión de pequeñas y medianas empresas.",
+    conocimientos: ph("Administración","conocimientos"), blandas: ph("Administración","habilidades blandas") },
+  { nombre:"TSU en Contaduría",
+    descripcion:"Forma en registro, análisis e interpretación de la información contable y fiscal.",
+    desarrollo:"Podrás trabajar en despachos contables, áreas de finanzas, auditoría y cumplimiento fiscal.",
+    conocimientos: ph("Contaduría","conocimientos"), blandas: ph("Contaduría","habilidades blandas") },
+  { nombre:"TSU en Comercio Internacional",
+    descripcion:"Prepara en operaciones de importación y exportación, logística y trámites aduanales.",
+    desarrollo:"Te desarrollarás en agencias aduanales, logística y cadena de suministro, aprovechando la zona fronteriza.",
+    conocimientos: ph("Comercio Internacional","conocimientos"), blandas: ph("Comercio Internacional","habilidades blandas") },
+  { nombre:"TSU en Energías Renovables",
+    descripcion:"Capacita en el aprovechamiento de fuentes de energía limpia como la solar y la eólica.",
+    desarrollo:"Podrás instalar, operar y dar mantenimiento a sistemas de energía sustentable en industria y comercio.",
+    conocimientos: ph("Energías Renovables","conocimientos"), blandas: ph("Energías Renovables","habilidades blandas") },
+  { nombre:"TSU en Terapia Física",
+    descripcion:"Forma en la valoración y tratamiento de lesiones y padecimientos del aparato locomotor.",
+    desarrollo:"Te desarrollarás en clínicas de rehabilitación, hospitales, centros deportivos y atención a la salud.",
+    conocimientos: ph("Terapia Física","conocimientos"), blandas: ph("Terapia Física","habilidades blandas") }
+];
+
+const ESCALA = ["Nada de acuerdo","Poco de acuerdo","Neutral","De acuerdo","Totalmente de acuerdo"];
+const SHUFFLE = false; // true = mezcla el orden de las preguntas
+
+/*LÓGICA  */
+let preguntas = [], respuestas = [], idx = 0;
+
+function construirPreguntas(){
+  preguntas = [];
+  CARRERAS.forEach((c,ci)=>{
+    c.conocimientos.forEach(t=>preguntas.push({texto:t,carrera:ci,tipo:"Conocimientos básicos"}));
+    c.blandas.forEach(t=>preguntas.push({texto:t,carrera:ci,tipo:"Habilidades blandas"}));
+  });
+  if(SHUFFLE){
+    for(let i=preguntas.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[preguntas[i],preguntas[j]]=[preguntas[j],preguntas[i]];}
+  }
+  respuestas = new Array(preguntas.length).fill(null);
+}
+const $ = id => document.getElementById(id);
+function show(id){["home","test","results"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo(0,0);}
+
+function startTest(){ construirPreguntas(); idx=0; show("test"); render(); }
+
+function render(){
+  const q = preguntas[idx];
+  const total = preguntas.length;
+  const hechas = respuestas.filter(r=>r!==null).length;
+  $("counter").textContent = `Respondidas: ${hechas} / ${total}`;
+  $("barFill").style.width = (hechas/total*100)+"%";
+  $("qtype").textContent = q.tipo;
+  $("qtext").textContent = q.texto;
+  $("opts").innerHTML = ESCALA.map((t,i)=>
+    `<button class="opt ${respuestas[idx]===i+1?'sel':''}" onclick="elegir(${i+1})"><b>${i+1}</b>${t}</button>`).join("");
+  $("btnBack").disabled = idx===0;
+  $("btnNext").disabled = respuestas[idx]===null;
+  $("btnNext").textContent = idx===total-1 ? "Ver resultados →" : "Siguiente →";
+}
+function elegir(v){ respuestas[idx]=v; render(); }
+function prevQ(){ if(idx>0){idx--;render();} }
+function nextQ(){
+  if(respuestas[idx]===null) return;
+  if(idx<preguntas.length-1){ idx++; render(); } else mostrarResultados();
+}
+
+function calcular(){
+  const pts = CARRERAS.map(()=>0), max = CARRERAS.map(()=>0);
+  preguntas.forEach((q,i)=>{ pts[q.carrera]+=respuestas[i]; max[q.carrera]+=5; });
+  return CARRERAS.map((c,i)=>({...c,puntos:pts[i],max:max[i],pct:Math.round(pts[i]/max[i]*100)}))
+                 .sort((a,b)=>b.puntos-a.puntos);
+}
+let resultados = [];
+function mostrarResultados(){
+  resultados = calcular();
+  $("resList").innerHTML = resultados.map((r,i)=>`
+    <div class="res ${i===0?'top':''}">
+      <div class="res-row">
+        <div style="display:flex;align-items:center;gap:14px"><div class="pos">${i+1}</div><h3>${r.nombre}</h3></div>
+        <div class="pct">${r.pct}%</div>
+      </div>
+      <div class="pbar"><i style="width:${r.pct}%"></i></div>
+      <p><b>¿Qué es?</b> ${r.descripcion}</p>
+      <p><b>¿En qué te desarrollarás?</b> ${r.desarrollo}</p>
+    </div>`).join("");
+  show("results");
+}
+function restart(){ show("home"); }
+
+/* ===================== PDF ===================== */
+function downloadPDF(){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({unit:"mm",format:"a4"});
+  const W = 210, M = 18, TW = W-2*M;
+  let y = 0;
+  doc.setFillColor(111,31,48); doc.rect(0,0,W,34,"F");
+  doc.setTextColor(247,235,217); doc.setFont("helvetica","bold"); doc.setFontSize(26);
+  doc.text("UbicandoT",M,20);
+  doc.setFontSize(11); doc.setFont("helvetica","normal");
+  doc.text("Resultados de tu test vocacional - UT Matamoros",M,28);
+  doc.setTextColor(58,15,27); y = 46;
+  doc.setFontSize(9);
+  doc.text("Fecha: "+new Date().toLocaleDateString("es-MX",{day:"2-digit",month:"long",year:"numeric"}),M,y-6);
+
+  const check = h => { if(y+h>285){doc.addPage();y=20;} };
+  resultados.forEach((r,i)=>{
+    const d1 = doc.splitTextToSize("Que es: "+r.descripcion,TW);
+    const d2 = doc.splitTextToSize("En que te desarrollaras: "+r.desarrollo,TW);
+    check(24+(d1.length+d2.length)*5);
+    doc.setFont("helvetica","bold"); doc.setFontSize(13); doc.setTextColor(111,31,48);
+    doc.text(`${i+1}. ${r.nombre}`,M,y);
+    doc.text(r.pct+"%",W-M,y,{align:"right"});
+    y+=4;
+    doc.setFillColor(236,208,205); doc.roundedRect(M,y,TW,3.5,1.7,1.7,"F");
+    doc.setFillColor(111,31,48); doc.roundedRect(M,y,Math.max(3,TW*r.pct/100),3.5,1.7,1.7,"F");
+    y+=10;
+    doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(58,15,27);
+    doc.text(d1,M,y); y+=d1.length*5+1;
+    doc.text(d2,M,y); y+=d2.length*5+9;
+  });
+  doc.setFontSize(8); doc.setTextColor(120,90,95);
+  doc.text("Este resultado es una orientacion, no una decision definitiva.",M,290);
+  doc.save("Resultados_UbicandoT.pdf");
+}
+
+$("totalQ").textContent = CARRERAS.reduce((s,c)=>s+c.conocimientos.length+c.blandas.length,0);
+$("counter").textContent = `Respondidas: 0 / ${$("totalQ").textContent}`;
+</script>
+</body>
+</html>
