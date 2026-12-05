@@ -332,11 +332,7 @@ details p{margin-top:14px;color:var(--sand);line-height:1.7}
 </footer>
 
 <script>
-/* =====================================================================
-   CONFIGURACIÓN DE HEADER Y FOOTER  (edita solo esta sección)
-   ---------------------------------------------------------------------
-   LOGO:   está dentro del <header> (etiqueta <img>); cambia su "src".
-   ===================================================================== */
+
 const CONFIG = {
   footer: {
     nombre: "Universidad Tecnológica de Matamoros",
@@ -392,16 +388,7 @@ function renderChrome(){
 }
 renderChrome();
 
-/* =====================================================================
-   DATOS: 11 CARRERAS × (5 preguntas de conocimientos + 5 de habilidades)
-   - conocimientos: cada pregunta tiene 3 respuestas con valor
-       v=100 (correcta), v=50 (parcialmente correcta), v=0 (incorrecta).
-     La opción "No lo sé" se agrega siempre al final y vale 0.
-     Las 3 primeras respuestas se muestran en orden aleatorio.
-   - habilidades: escala 1–5 → 0, 25, 50, 75, 100 %.
-   - descripcion / desarrollo: texto breve que aparece en el resultado
-     (edítalos con la información oficial de cada carrera).
-   ===================================================================== */
+
 const CARRERAS = [
  {
   "nombre": "TSU en Administración",
